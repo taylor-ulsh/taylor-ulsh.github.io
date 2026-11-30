@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-title-da="Om mig · Taylor Ulsh" data-title-en="About · Taylor Ulsh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Taylor Ulsh</title>
+  <meta name="description" content="About Taylor Ulsh: a background in finance and data.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // runs before the page is drawn, so the wrong language never flashes up
+    // a saved choice wins; otherwise the first danish or english browser language; otherwise english
+    (function () {
+      var lang = null;
+      try {
+        var saved = localStorage.getItem('lang');
+        if (saved === 'da' || saved === 'en') lang = saved;
+      } catch (e) {}
+      if (!lang) {
+        var prefs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < prefs.length && !lang; i++) {
+          var code = String(prefs[i]).slice(0, 2).toLowerCase();
+          if (code === 'da' || code === 'en') lang = code;
+        }
+      }
+      document.documentElement.lang = lang || 'en';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="da">Gå til indhold</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="../">~/ulsh<span class="accent">.dk_</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Menu">
+        <a href="../about/" aria-current="page"><span lang="da">Om mig</span><span lang="en">About</span></a>
+        <a href="../projects/"><span lang="da">Projekter</span><span lang="en">Projects</span></a>
+        <a href="../contact/"><span lang="da">Kontakt</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Sprog / Language">
+        <button type="button" data-set-lang="da" aria-label="Dansk">DA</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="visually-hidden">Menu</span><span class="nav-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section page">
+      <div class="wrap about-wrap">
+        <div class="about-head">
+          <p class="section-label">SELECT * FROM background;</p>
+          <h1><span lang="da">Om mig</span><span lang="en">About</span></h1>
+        </div>
+        <div class="about-side">
+          <figure class="portrait">
+            <img src="../assets/taylor-ulsh.jpg" width="800" height="1000" alt="Taylor Ulsh">
+          </figure>
+
+          <figure class="sql-window play about-query">
+            <div class="sql-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sql-title">taylor.sql</span>
+            </div>
+            <pre class="sql-code"><code><span class="line" style="--i:0"><span class="k">DESCRIBE</span> taylor;</span></code></pre>
+            <div class="sql-results">
+              <table>
+                <caption class="visually-hidden"><span lang="da">Fakta om Taylor</span><span lang="en">Facts about Taylor</span></caption>
+                <thead>
+                  <tr><th scope="col">field</th><th scope="col">value</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">from</th><td>St. Helena</td></tr>
+                  <tr><th scope="row">lives_in</th><td>Aalborg</td></tr>
+                  <tr><th scope="row">degree</th><td><span lang="da">Bachelor i regnskab</span><span lang="en">BSc Accountancy</span></td></tr>
+                  <tr><th scope="row">focus</th><td><span lang="da">Finans → data</span><span lang="en">Finance → data</span></td></tr>
+                  <tr><th scope="row">work</th><td><span lang="da">Selvstændig konsulent</span><span lang="en">Self-employed consultant</span></td></tr>
+                  <tr><th scope="row">tools</th><td>SQL, Python, Excel, Git</td></tr>
+                  <tr><th scope="row">web</th><td>HTML, CSS, JavaScript</td></tr>
+                </tbody>
+              </table>
+              <p class="sql-status"><span lang="da">7 rækker returneret</span><span lang="en">7 rows returned</span><span class="cursor" aria-hidden="true"></span></p>
+            </div>
+          </figure>
+        </div>
+        <div class="about-text">
+          <p lang="da">Jeg kommer oprindeligt fra St. Helena i Californien. Jeg kom første gang til Danmark som 16-årig som udvekslingsstudent gennem Rotary, og lige siden har jeg haft lyst til at bo her. Undervejs boede jeg omkring ti år i Bellingham i staten Washington og tog min bachelor i regnskab (Accountancy) på Northern Arizona University i Flagstaff.</p>
+          <p lang="en">I'm originally from St. Helena, California. I first came to Denmark at 16 as a Rotary Youth Exchange student, and I've wanted to live here ever since. Along the way, I lived in Bellingham, Washington, for about ten years and earned my bachelor's degree in Accountancy from Northern Arizona University in Flagstaff.</p>
+          <p lang="da">Min baggrund er inden for finans, men det er datasiden, jeg brænder mest for. I mine forskellige jobs har jeg indført mange nye arbejdsgange. Blandt andet gik vi fra håndskrevne følgeskemaer og manuelle rutiner til en fuldt digital proces, så mit team kunne arbejde 100% hjemmefra – hvilket ikke havde været muligt før.</p>
+          <p lang="en">My background is in finance, but it's the data side I enjoy most. I've brought in a lot of new workflows across my jobs. One of them took us from handwritten cover sheets and workflows to a completely digital process, so my team could work fully remotely, which hadn't been possible before.</p>
+          <p lang="da">Jeg har også opbygget mange Excel-værktøjer, lige fra kundeverifikation og beregning af drikkepenge til regneark til optælling og afstemning af hovedkassen på et kasino.</p>
+          <p lang="en">I've also built many Excel tools, from client verification and gratuity calculations to spreadsheets for counting and balancing a casino's main bank.</p>
+          <p lang="da">Ved siden af mine studier arbejder jeg som selvstændig system- og datakonsulent.</p>
+          <p lang="en">Alongside my studies, I work as a self-employed systems and data consultant.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Taylor Ulsh · ulsh.dk</span>
+      <span lang="da">Ingen cookies og ingen sporing. Dit sprogvalg gemmes kun i din egen browser.</span>
+      <span lang="en">No cookies and no tracking. Your language choice is only stored in your own browser.</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

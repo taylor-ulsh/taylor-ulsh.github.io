@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-title-da="Kontakt · Taylor Ulsh" data-title-en="Contact · Taylor Ulsh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Taylor Ulsh</title>
+  <meta name="description" content="Get in touch with Taylor Ulsh.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // runs before the page is drawn, so the wrong language never flashes up
+    // a saved choice wins; otherwise the first danish or english browser language; otherwise english
+    (function () {
+      var lang = null;
+      try {
+        var saved = localStorage.getItem('lang');
+        if (saved === 'da' || saved === 'en') lang = saved;
+      } catch (e) {}
+      if (!lang) {
+        var prefs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < prefs.length && !lang; i++) {
+          var code = String(prefs[i]).slice(0, 2).toLowerCase();
+          if (code === 'da' || code === 'en') lang = code;
+        }
+      }
+      document.documentElement.lang = lang || 'en';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="da">Gå til indhold</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="../">~/ulsh<span class="accent">.dk_</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Menu">
+        <a href="../about/"><span lang="da">Om mig</span><span lang="en">About</span></a>
+        <a href="../projects/"><span lang="da">Projekter</span><span lang="en">Projects</span></a>
+        <a href="../contact/" aria-current="page"><span lang="da">Kontakt</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Sprog / Language">
+        <button type="button" data-set-lang="da" aria-label="Dansk">DA</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="visually-hidden">Menu</span><span class="nav-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section page">
+      <div class="wrap">
+        <p class="section-label">INSERT INTO messages;</p>
+        <h1><span lang="da">Kontakt</span><span lang="en">Contact</span></h1>
+        <div class="contact-grid">
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/ulsh" rel="noopener"><span class="contact-key">linkedin</span> linkedin.com/in/ulsh</a></li>
+            <li><a href="https://github.com/taylor-ulsh" rel="noopener"><span class="contact-key">github</span> github.com/taylor-ulsh</a></li>
+          </ul>
+
+          <!-- Static sites can't send mail, so Formspree delivers the form. -->
+          <!-- The form sits in a messages.sql window; the labels are the column names. -->
+          <form class="sql-window contact-form" id="contact-form" action="https://formspree.io/f/xwvwapeg" method="POST">
+            <div class="sql-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sql-title">messages.sql</span>
+            </div>
+            <div class="query-body">
+              <div class="field">
+                <label for="cf-name"><span class="col">name</span></label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="cf-email"><span class="col">email</span></label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="field">
+                <label for="cf-message"><span class="col">message</span></label>
+                <textarea id="cf-message" name="message" rows="5" required></textarea>
+              </div>
+              <!-- Spam trap: display:none so browser autofill skips it, but bots still fill it in and get rejected. -->
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="btn btn-primary" type="submit"><span aria-hidden="true">▶&nbsp;</span><span lang="da">Send besked</span><span lang="en">Send message</span></button>
+              <div class="form-status" aria-live="polite">
+                <p data-state="sending" hidden><span lang="da">Udfører forespørgsel…</span><span lang="en">Running query…</span></p>
+                <p data-state="sent" class="ok" hidden><span lang="da">1 række indsat. Tak! Din besked er sendt.</span><span lang="en">1 row inserted. Thanks! Your message has been sent.</span></p>
+                <p data-state="error" class="bad" hidden><span lang="da">FEJL: Beskeden kunne ikke sendes. Prøv igen, eller skriv til mig på LinkedIn.</span><span lang="en">ERROR: Your message couldn't be sent. Please try again, or write to me on LinkedIn.</span></p>
+              </div>
+            </div>
+            <p class="form-note" lang="da">Din besked sendes via tjenesten Formspree og bruges kun til at svare dig.</p>
+            <p class="form-note" lang="en">Your message is sent through the Formspree service and only used to reply to you.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Taylor Ulsh · ulsh.dk</span>
+      <span lang="da">Ingen cookies og ingen sporing. Dit sprogvalg gemmes kun i din egen browser.</span>
+      <span lang="en">No cookies and no tracking. Your language choice is only stored in your own browser.</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

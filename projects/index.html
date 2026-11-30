@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-title-da="Projekter · Taylor Ulsh" data-title-en="Projects · Taylor Ulsh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Taylor Ulsh</title>
+  <meta name="description" content="Taylor&#39;s projects: what I&#39;m building and trying out.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // runs before the page is drawn, so the wrong language never flashes up
+    // a saved choice wins; otherwise the first danish or english browser language; otherwise english
+    (function () {
+      var lang = null;
+      try {
+        var saved = localStorage.getItem('lang');
+        if (saved === 'da' || saved === 'en') lang = saved;
+      } catch (e) {}
+      if (!lang) {
+        var prefs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < prefs.length && !lang; i++) {
+          var code = String(prefs[i]).slice(0, 2).toLowerCase();
+          if (code === 'da' || code === 'en') lang = code;
+        }
+      }
+      document.documentElement.lang = lang || 'en';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="da">Gå til indhold</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="../">~/ulsh<span class="accent">.dk_</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Menu">
+        <a href="../about/"><span lang="da">Om mig</span><span lang="en">About</span></a>
+        <a href="../projects/" aria-current="page"><span lang="da">Projekter</span><span lang="en">Projects</span></a>
+        <a href="../contact/"><span lang="da">Kontakt</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Sprog / Language">
+        <button type="button" data-set-lang="da" aria-label="Dansk">DA</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="visually-hidden">Menu</span><span class="nav-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section page">
+      <div class="wrap">
+        <p class="section-label">SELECT * FROM projects;</p>
+        <h1><span lang="da">Projekter</span><span lang="en">Projects</span></h1>
+        <p class="section-intro" lang="da">Det, jeg bygger og afprøver. Nogle ting er i gang, andre er stadig kun en idé.</p>
+        <p class="section-intro" lang="en">What I'm building and trying out. Some of it is under way, and some is still just an idea.</p>
+
+        <div class="project-grid">
+          <article class="project-card" style="--i:0">
+            <div class="project-meta">
+              <span class="project-id">PRJ-001</span>
+              <span class="badge badge-progress"><span lang="da">I gang</span><span lang="en">In progress</span></span>
+            </div>
+            <h2>ulsh.dk</h2>
+            <p lang="da">Denne hjemmeside: ren HTML, CSS og JavaScript uden framework, på to sprog og hostet på GitHub Pages.</p>
+            <p lang="en">This website: plain HTML, CSS and JavaScript with no framework, in two languages, hosted on GitHub Pages.</p>
+            <ul class="tags"><li>#web</li></ul>
+          </article>
+
+          <article class="project-card" style="--i:1">
+            <div class="project-meta">
+              <span class="project-id">PRJ-002</span>
+              <span class="badge badge-planned"><span lang="da">Planlagt</span><span lang="en">Planned</span></span>
+            </div>
+            <h2><span lang="da">SQL-mysteriespil</span><span lang="en">SQL mystery game</span></h2>
+            <p lang="da">Et detektivspil, hvor sporene ligger i en database, og SQL er dit eneste værktøj.</p>
+            <p lang="en">A detective game where the clues live in a database and SQL is your only tool.</p>
+            <ul class="tags"><li><span lang="da">#spil</span><span lang="en">#game</span></li><li>#sql</li></ul>
+          </article>
+
+          <article class="project-card" style="--i:2">
+            <div class="project-meta">
+              <span class="project-id">PRJ-003</span>
+              <span class="badge badge-live"><span lang="da">Kan spilles</span><span lang="en">Playable</span></span>
+            </div>
+            <h2><a class="card-link" href="../cats/"><span lang="da">Klap på eget ansvar</span><span lang="en">Pet at Your Own Risk</span></a></h2>
+            <p lang="da">Et lille spil i browseren: Klap katten, men pas på, for før eller siden bider den. Hvor længe kan du holde den glad?</p>
+            <p lang="en">A small browser game: pet the cat, but watch out, because sooner or later it bites. How long can you keep it happy?</p>
+            <ul class="tags"><li><span lang="da">#spil</span><span lang="en">#game</span></li><li><span lang="da">#for-sjov</span><span lang="en">#just-for-fun</span></li></ul>
+          </article>
+        </div>
+        <p class="sql-status project-count"><span lang="da"><span class="row-count">3</span> rækker returneret</span><span lang="en"><span class="row-count">3</span> rows returned</span><span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Taylor Ulsh · ulsh.dk</span>
+      <span lang="da">Ingen cookies og ingen sporing. Dit sprogvalg gemmes kun i din egen browser.</span>
+      <span lang="en">No cookies and no tracking. Your language choice is only stored in your own browser.</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

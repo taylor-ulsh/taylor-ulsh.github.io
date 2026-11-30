@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="da">
+<html lang="en" data-title-da="Aber · Taylor Ulsh" data-title-en="Monkeys · Taylor Ulsh">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,20 +29,22 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main"><span lang="da">Gå til indhold</span><span lang="en">Skip to content</span></a>
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="../">~/ulsh<span class="accent">.dk_</span></a>
-      <nav class="site-nav" aria-label="Menu">
-        <a href="../#about"><span lang="da">Om mig</span><span lang="en">About</span></a>
-        <a href="../#lab"><span lang="da">Lab-notesbog</span><span lang="en">Lab notebook</span></a>
-        <a href="../#mystery"><span lang="da">Mysterie</span><span lang="en">Mystery</span></a>
-        <a href="../#contact"><span lang="da">Kontakt</span><span lang="en">Contact</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Menu">
+        <a href="../about/"><span lang="da">Om mig</span><span lang="en">About</span></a>
+        <a href="../projects/"><span lang="da">Projekter</span><span lang="en">Projects</span></a>
+        <a href="../contact/"><span lang="da">Kontakt</span><span lang="en">Contact</span></a>
       </nav>
       <div class="lang-toggle" role="group" aria-label="Sprog / Language">
         <button type="button" data-set-lang="da" aria-label="Dansk">DA</button>
         <span aria-hidden="true">|</span>
         <button type="button" data-set-lang="en" aria-label="English">EN</button>
       </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="visually-hidden">Menu</span><span class="nav-icon" aria-hidden="true"></span></button>
     </div>
   </header>
 
@@ -95,32 +97,6 @@
     </div>
   </footer>
 
-  <script>
-    // language toggle only (main.js expects elements this page doesn't have)
-    (function () {
-      var root = document.documentElement;
-      var buttons = document.querySelectorAll('[data-set-lang]');
-      function applyLang(lang) {
-        root.lang = lang;
-        document.title = (lang === 'da' ? 'Aber' : 'Monkeys') + ' · Taylor Ulsh';
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
-      }
-      buttons.forEach(function (b) {
-        b.addEventListener('click', function () {
-          applyLang(b.dataset.setLang);
-          try { localStorage.setItem('lang', b.dataset.setLang); } catch (e) {}
-        });
-      });
-      applyLang(root.lang);
-
-      // SQL window: "Run" replays the animation, same as the main page
-      var sqlWindow = document.getElementById('sql-window');
-      document.getElementById('sql-run').addEventListener('click', function () {
-        sqlWindow.classList.remove('play');
-        void sqlWindow.offsetWidth; // makes the browser notice the removal, so the animation restarts
-        sqlWindow.classList.add('play');
-      });
-    })();
-  </script>
+  <script src="../js/main.js"></script>
 </body>
 </html>
