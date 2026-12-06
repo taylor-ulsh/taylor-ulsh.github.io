@@ -27,4 +27,4 @@ I like turning business questions into queries, so my homepage is built around S
 
 ## Status
 
-Live and still changing. Next up is the SQL mystery game. The cat game, Pet at Your Own Risk, has its own repository ([taylor-ulsh/cats](https://github.com/taylor-ulsh/cats)).
+Live and still changing. Next up is the SQL mystery game. The cat game, Pet at Your Own Risk, has its own repository ([taylor-ulsh/cats](https://github.com/taylor-ulsh/cats)). The projects page also links to [jervad.dk](https://jervad.dk), a website I built for my in-laws.
